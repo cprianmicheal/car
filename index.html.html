@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PACSLIFE AUTO LINKS | Premium Dealership</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { navy: '#0A2540', gold: '#D4AF37', royalblue: '#0066CC', lightgray: '#F8F9FA', darkgray: '#2D3436' },
+                    fontFamily: { poppins: ['Poppins', 'sans-serif'], inter: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #F8F9FA; }
+        ::-webkit-scrollbar-thumb { background: #0A2540; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+        
+        .hero-bg {
+            background-image: linear-gradient(rgba(10, 37, 64, 0.8), rgba(10, 37, 64, 0.8)), url('https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover; background-position: center;
+        }
+        
+        .drag-area { border: 2px dashed #D4AF37; transition: 0.3s; background-color: #f8fafc; cursor: pointer; }
+        .drag-area.active { background-color: rgba(212, 175, 55, 0.1); border-color: #0A2540; }
+        
+        .view-section { display: none; opacity: 0; transition: opacity 0.4s ease; }
+        .view-section.active { display: block; opacity: 1; }
+        
+        .cta-hover { transition: all 0.3s ease; }
+        .cta-hover:hover { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0,0,0,0.15); }
+        
+        .gallery-tab-active { background-color: #0A2540; color: #fff; border-color: #0A2540; }
+        .gallery-tab-inactive { background-color: #fff; color: #4b5563; border-color: #e5e7eb; }
+    </style>
+</head>
+<body class="font-inter text-darkgray bg-lightgray antialiased">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-navy text-white py-4 shadow-lg border-b border-gold/20">
+        <div class="container mx-auto px-4 md:px-8 flex justify-between items-center">
+            <a href="#" onclick="navigate('home')" class="flex items-center gap-2 group">
+                <i class="fa-solid fa-car-side text-3xl text-gold group-hover:text-white transition"></i>
+                <div class="flex flex-col">
+                    <span class="font-poppins font-bold text-xl leading-tight tracking-wider">PACSLIFE</span>
+                    <span class="font-poppins text-xs font-semibold tracking-[0.2em] text-gold group-hover:text-white transition">AUTO LINKS</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden lg:flex items-center space-x-8 font-medium">
+                <a href="#" onclick="navigate('home')" class="hover:text-gold transition-colors">Home</a>
+                <a href="#featured" onclick="navigate('home')" class="hover:text-gold transition-colors">Featured Vehicles</a>
+                <a href="#gallery" onclick="navigate('home')" class="hover:text-gold transition-colors">Gallery</a>
+                <a href="#contact" onclick="navigate('home')" class="hover:text-gold transition-colors">Contact</a>
+            </div>
+
+            <!-- Mobile Toggle -->
+            <button id="mobile-menu-btn" class="lg:hidden text-2xl text-gold focus:outline-none hover:text-white transition">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-navy absolute top-full left-0 w-full shadow-2xl border-t border-white/10">
+            <div class="flex flex-col px-6 py-4 space-y-4 font-medium text-white">
+                <a href="#" onclick="navigate('home'); toggleMobileMenu();" class="hover:text-gold">Home</a>
+                <a href="#featured" onclick="navigate('home'); toggleMobileMenu();" class="hover:text-gold">Inventory</a>
+                <a href="#gallery" onclick="navigate('home'); toggleMobileMenu();" class="hover:text-gold">Gallery</a>
+                <a href="#contact" onclick="navigate('home'); toggleMobileMenu();" class="hover:text-gold">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== MAIN HOME VIEW ==================== -->
+    <div id="view-home" class="view-section active pt-20">
+        
+        <!-- Hero Section -->
+        <section class="relative hero-bg min-h-[90vh] flex flex-col justify-start pt-16">
+            <div class="container mx-auto px-4 md:px-8 text-center z-10 relative">
+                <h1 class="text-4xl md:text-5xl font-poppins font-bold text-white mb-6 animate-fade-in-up">
+                    Premium Vehicles for Every Journey
+                </h1>
+                
+                <!-- Vehicle Search Panel -->
+                <div class="max-w-5xl mx-auto bg-white rounded-xl shadow-2xl overflow-hidden mb-6 cta-hover">
+                    <button id="search-toggle" class="w-full bg-navy text-white font-poppins font-bold text-sm md:text-lg py-4 px-4 md:px-6 flex justify-between items-center hover:bg-gold transition-colors focus:outline-none">
+                        <span><i class="fa-solid fa-magnifying-glass mr-2"></i> FIND YOUR PERFECT VEHICLE</span>
+                        <i class="fa-solid fa-chevron-down transition-transform duration-300" id="search-icon"></i>
+                    </button>
+                    <div id="search-content" class="hidden p-4 md:p-6 bg-white border-t-4 border-gold">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+                            <select id="s-make" class="p-3 border rounded-lg outline-none focus:border-gold"><option value="">Make (All)</option><option>Lexus</option><option>Toyota</option><option>Mercedes-Benz</option><option>Ford</option></select>
+                            <select id="s-type" class="p-3 border rounded-lg outline-none focus:border-gold"><option value="">Body Type (All)</option><option>SUV</option><option>Sedan</option><option>Pickup</option><option>Truck</option></select>
+                            <select id="s-trans" class="p-3 border rounded-lg outline-none focus:border-gold"><option value="">Transmission</option><option>Automatic</option><option>Manual</option></select>
+                            <select id="s-condition" class="p-3 border rounded-lg outline-none focus:border-gold"><option value="">Condition</option><option>NEW</option><option>USED</option><option>FOREIGN USED</option></select>
+                        </div>
+                        <button onclick="performSearch()" class="w-full bg-gold hover:bg-yellow-600 text-white font-bold py-3 rounded-lg cta-hover transition">SEARCH VEHICLES</button>
+                    </div>
+                </div>
+
+                <!-- Custom Requested Hero Image (Immediately Below Search) -->
+                <div class="max-w-5xl mx-auto rounded-xl overflow-hidden shadow-2xl border-4 border-white/20 cta-hover relative group">
+                    <img src="https://i.ibb.co/wFJfk06m/IMG-20260814-WA0043.jpg" alt="Featured Hero Vehicle" class="w-full h-[300px] md:h-[400px] object-cover transition-transform duration-700 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy to-transparent opacity-80"></div>
+                    <div class="absolute bottom-4 left-4 md:bottom-6 md:left-6 text-left">
+                        <h2 class="text-2xl md:text-3xl font-poppins font-bold text-white">Arrive in Absolute Luxury</h2>
+                        <button onclick="document.getElementById('search-toggle').click()" class="mt-3 bg-white text-navy px-4 md:px-6 py-2 rounded-full font-bold text-sm md:text-base cta-hover">Start Browsing <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Vehicles Grid -->
+        <section id="featured" class="py-20 bg-white">
+            <div class="container mx-auto px-4 md:px-8">
+                <div class="text-center mb-12">
+                    <h5 class="text-gold font-poppins font-semibold tracking-wider mb-2 uppercase text-sm">Our Inventory</h5>
+                    <h2 class="text-2xl md:text-4xl font-poppins font-bold text-navy">Featured Vehicles</h2>
+                </div>
+                
+                <div id="dynamic-inventory" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <!-- Cards injected by JS -->
+                </div>
+                
+                <div class="text-center mt-12">
+                    <button onclick="window.scrollTo({top:0, behavior:'smooth'}); document.getElementById('search-toggle').click();" class="bg-navy hover:bg-gold text-white font-semibold py-3 px-8 md:px-10 rounded-lg cta-hover">
+                        VIEW ALL INVENTORY <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Category Gallery & Video Section -->
+        <section id="gallery" class="py-20 bg-lightgray border-t border-gray-200">
+            <div class="container mx-auto px-4 md:px-8">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl md:text-4xl font-poppins font-bold text-navy mb-4">Media Gallery</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">Browse our collection of Luxury Cars, SUVs, Commercial Vehicles, Spare Parts, Motorbikes, and Videos.</p>
+                </div>
+
+                <!-- Gallery Filter Tabs -->
+                <div class="flex gap-2 overflow-x-auto pb-4 mb-6 scrollbar-hide justify-start md:justify-center" id="gallery-filters">
+                    <button onclick="filterGallery('all')" class="gallery-tab gallery-tab-active px-5 py-2 rounded-full border font-bold text-sm whitespace-nowrap transition">All Media</button>
+                    <button onclick="filterGallery('Luxury')" class="gallery-tab gallery-tab-inactive px-5 py-2 rounded-full border font-bold text-sm whitespace-nowrap transition">Luxury Cars</button>
+                    <button onclick="filterGallery('SUV')" class="gallery-tab gallery-tab-inactive px-5 py-2 rounded-full border font-bold text-sm whitespace-nowrap transition">SUVs</button>
+                    <button onclick="filterGallery('Commercial')" class="gallery-tab gallery-tab-inactive px-5 py-2 rounded-full border font-bold text-sm whitespace-nowrap transition">Commercial (Trucks/Buses)</button>
+                    <button onclick="filterGallery('Parts')" class="gallery-tab gallery-tab-inactive px-5 py-2 rounded-full border font-bold text-sm whitespace-nowrap transition">Spare Parts</button>
+                    <button onclick="filterGallery('Motorbike')" class="gallery-tab gallery-tab-inactive px-5 py-2 rounded-full border font-bold text-sm whitespace-nowrap transition">Electric Motorbikes</button>
+                    <button onclick="filterGallery('Video')" class="gallery-tab gallery-tab-inactive px-5 py-2 rounded-full border font-bold text-sm whitespace-nowrap transition">Videos</button>
+                </div>
+
+                <!-- Gallery Grid injected by JS -->
+                <div id="dynamic-gallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <!-- Media Items -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 bg-navy text-white">
+            <div class="container mx-auto px-4 md:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <div>
+                        <h2 class="text-3xl md:text-4xl font-poppins font-bold text-gold mb-6">Contact Us</h2>
+                        <div class="space-y-6 text-base md:text-lg">
+                            <p class="flex items-center"><i class="fa-solid fa-location-dot w-8 text-gold"></i> Address: China</p>
+                            <p class="flex items-center"><i class="fa-solid fa-phone w-8 text-gold"></i> Phone: 09024910001</p>
+                            <a href="https://wa.me/2349024910001" target="_blank" class="inline-flex items-center justify-center w-full sm:w-auto bg-green-500 text-white px-6 py-3 rounded-lg font-bold cta-hover mt-4">
+                                <i class="fa-brands fa-whatsapp text-2xl mr-2"></i> Chat on WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                    <div class="bg-white/10 p-6 md:p-8 rounded-xl">
+                        <form onsubmit="event.preventDefault(); alert('Message Sent!');" class="space-y-4">
+                            <input type="text" placeholder="Name" required class="w-full p-3 rounded bg-white/20 text-white placeholder-gray-300 outline-none focus:border focus:border-gold transition">
+                            <input type="text" placeholder="Phone" required class="w-full p-3 rounded bg-white/20 text-white placeholder-gray-300 outline-none focus:border focus:border-gold transition">
+                            <textarea placeholder="Message" rows="3" required class="w-full p-3 rounded bg-white/20 text-white placeholder-gray-300 outline-none focus:border focus:border-gold transition"></textarea>
+                            <button type="submit" class="w-full bg-gold text-white font-bold py-3 rounded cta-hover">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== VEHICLE DETAILS PAGE ==================== -->
+    <div id="view-details" class="view-section pt-24 pb-20 min-h-screen bg-lightgray">
+        <div class="container mx-auto px-4 md:px-8">
+            <button onclick="navigate('home')" class="mb-6 text-navy font-bold hover:text-gold transition flex items-center"><i class="fa-solid fa-arrow-left mr-2"></i> Back to Inventory</button>
+            
+            <div id="details-container" class="bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col lg:flex-row">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Bid Now Modal (Updated with Bid Amount) -->
+    <div id="bid-modal" class="fixed inset-0 bg-navy/80 z-50 hidden flex items-center justify-center backdrop-blur-sm px-4">
+        <div class="bg-white rounded-xl p-6 md:p-8 max-w-md w-full shadow-2xl transform transition-all">
+            <h3 class="text-2xl font-poppins font-bold text-navy mb-2">Place Bid / Request</h3>
+            <p id="bid-car-name" class="text-gray-600 mb-6 font-semibold"></p>
+            
+            <form id="bid-form" class="space-y-4">
+                <input type="hidden" id="bid-car-id">
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="text-sm font-bold text-navy">Full Name</label>
+                        <input type="text" id="bid-name" required class="w-full p-2 border rounded mt-1 outline-none focus:border-gold">
+                    </div>
+                    <div>
+                        <label class="text-sm font-bold text-navy">Phone Number</label>
+                        <input type="tel" id="bid-phone" required class="w-full p-2 border rounded mt-1 outline-none focus:border-gold">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="text-sm font-bold text-navy">Your Bid Amount (₦)</label>
+                    <input type="number" id="bid-amount" required placeholder="e.g. 25000000" class="w-full p-2 border rounded mt-1 outline-none focus:border-gold font-bold text-navy">
+                </div>
+
+                <div>
+                    <label class="text-sm font-bold text-navy">Delivery Address</label>
+                    <textarea id="bid-address" required rows="2" class="w-full p-2 border rounded mt-1 outline-none focus:border-gold"></textarea>
+                </div>
+                
+                <div class="flex gap-2 pt-4">
+                    <button type="button" onclick="document.getElementById('bid-modal').classList.add('hidden')" class="flex-1 bg-gray-200 text-gray-800 font-bold py-3 rounded">Cancel</button>
+                    <button type="submit" class="flex-1 bg-navy text-white hover:bg-gold font-bold py-3 rounded cta-hover">Submit Bid</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== RESPONSIVE ADMIN LOGIN MODAL ==================== -->
+    <div id="admin-login-modal" class="fixed inset-0 bg-navy/90 z-[100] hidden flex items-center justify-center backdrop-blur-sm px-4">
+        <div class="bg-white p-6 md:p-8 rounded-xl max-w-sm w-full shadow-2xl text-center">
+            <div class="w-16 h-16 bg-navy text-gold rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            <h3 class="text-2xl font-poppins font-bold text-navy mb-6">Admin Access</h3>
+            
+            <form onsubmit="event.preventDefault(); verifyAdminLogin();">
+                <input type="password" id="admin-password-input" placeholder="Enter Admin Password" required class="w-full p-3 border rounded-lg mb-4 outline-none focus:border-gold focus:ring-2 focus:ring-gold/50 text-center text-lg">
+                <div class="flex gap-3 mt-2">
+                    <button type="button" onclick="closeAdminLogin()" class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-3 rounded-lg transition-colors">Cancel</button>
+                    <button type="submit" class="flex-1 bg-navy hover:bg-gold text-white font-bold py-3 rounded-lg transition-colors shadow-lg">Login</button>
+                </div>
+                <p id="admin-login-error" class="text-red-500 text-sm font-bold mt-4 hidden"><i class="fa-solid fa-circle-exclamation mr-1"></i> Incorrect Password!</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== RESPONSIVE ADMIN DASHBOARD ==================== -->
+    <div id="view-admin" class="view-section pt-24 pb-20 min-h-screen bg-gray-100 hidden">
+        <div class="container mx-auto px-2 md:px-4">
+            
+            <!-- Admin Header -->
+            <div class="flex flex-col sm:flex-row justify-between items-center mb-6 gap-4 bg-white p-4 rounded-lg shadow-sm">
+                <h1 class="text-2xl md:text-3xl font-poppins font-bold text-navy"><i class="fa-solid fa-shield-halved text-gold mr-2"></i> Admin Dashboard</h1>
+                <button onclick="navigate('home')" class="w-full sm:w-auto bg-red-500 text-white px-6 py-2 rounded-lg font-bold hover:bg-red-600 transition-colors shadow-md">
+                    <i class="fa-solid fa-right-from-bracket mr-2"></i> Exit Admin
+                </button>
+            </div>
+
+            <!-- Admin Tabs -->
+            <div class="flex gap-2 mb-4 overflow-x-auto pb-2 scrollbar-hide">
+                <button onclick="switchAdminTab('tab-inv')" class="admin-tab bg-navy text-white px-6 py-3 rounded-lg font-bold whitespace-nowrap shadow-md transition-colors">Inventory (Vehicles)</button>
+                <button onclick="switchAdminTab('tab-media')" class="admin-tab bg-white text-gray-700 px-6 py-3 rounded-lg font-bold whitespace-nowrap shadow-md hover:bg-gray-50 transition-colors">Gallery (Media Only)</button>
+                <button onclick="switchAdminTab('tab-bids')" class="admin-tab bg-white text-gray-700 px-6 py-3 rounded-lg font-bold whitespace-nowrap shadow-md hover:bg-gray-50 transition-colors">Bids Folder</button>
+            </div>
+
+            <div class="bg-white p-4 md:p-6 rounded-lg shadow-xl">
+                <!-- Tab: Inventory -->
+                <div id="tab-inv" class="admin-content active">
+                    <div class="flex flex-col sm:flex-row justify-between items-center mb-6 gap-4">
+                        <h2 class="text-xl font-bold text-navy">Manage Vehicles (With Full Details)</h2>
+                        <button onclick="openCarForm()" class="w-full sm:w-auto bg-gold text-white px-5 py-2.5 rounded-lg font-bold cta-hover shadow-md">
+                            <i class="fa-solid fa-plus mr-2"></i> Add Vehicle
+                        </button>
+                    </div>
+                    
+                    <div class="overflow-x-auto bg-gray-50 rounded-lg border">
+                        <table class="w-full text-left border-collapse min-w-[700px]">
+                            <thead>
+                                <tr class="bg-navy text-white">
+                                    <th class="p-3 whitespace-nowrap">Vehicle Name</th>
+                                    <th class="p-3 whitespace-nowrap">Price</th>
+                                    <th class="p-3 whitespace-nowrap">Condition</th>
+                                    <th class="p-3 whitespace-nowrap">Status</th>
+                                    <th class="p-3 whitespace-nowrap text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-inv-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tab: Gallery Media -->
+                <div id="tab-media" class="admin-content hidden">
+                    <h2 class="text-xl font-bold text-navy mb-4">Add Images/Videos to Gallery (Without Car Details)</h2>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <!-- Media Form -->
+                        <div class="bg-gray-50 p-4 md:p-6 rounded-lg border">
+                            <form onsubmit="event.preventDefault(); addGalleryMedia();">
+                                <div class="grid grid-cols-2 gap-4 mb-4">
+                                    <div>
+                                        <label class="text-xs font-bold text-gray-500 uppercase">Media Type</label>
+                                        <select id="gm-type" onchange="toggleMediaCoverInput()" class="w-full p-3 border rounded-lg outline-none focus:border-gold">
+                                            <option value="Image">Image</option>
+                                            <option value="Video">Video</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="text-xs font-bold text-gray-500 uppercase">Category</label>
+                                        <select id="gm-cat" class="w-full p-3 border rounded-lg outline-none focus:border-gold">
+                                            <option value="Luxury">Luxury Cars</option>
+                                            <option value="SUV">SUVs</option>
+                                            <option value="Commercial">Commercial (Trucks/Buses)</option>
+                                            <option value="Parts">Spare Parts</option>
+                                            <option value="Motorbike">Electric Motorbikes</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label class="text-xs font-bold text-gray-500 uppercase block mb-2">Upload File OR Paste URL</label>
+                                    <div class="drag-area p-6 text-center rounded-xl mb-3 bg-white" id="gm-drop">
+                                        <i class="fa-solid fa-cloud-arrow-up text-3xl text-gray-400 mb-2"></i>
+                                        <p class="text-sm font-medium text-navy">Drag & Drop file here</p>
+                                        <input type="file" id="gm-file" class="hidden">
+                                        <button type="button" class="mt-1 text-gold font-bold text-sm underline" onclick="document.getElementById('gm-file').click()">Browse Files</button>
+                                    </div>
+                                    <p class="text-center text-xs font-bold text-gray-400 mb-3">--- OR ---</p>
+                                    <input type="text" id="gm-url" placeholder="Paste direct HTML link here" class="w-full p-3 border rounded-lg outline-none focus:border-gold text-sm">
+                                </div>
+                                
+                                <div id="gm-cover-container" class="hidden mb-4">
+                                    <label class="text-xs font-bold text-gray-500 uppercase">Video Cover Image URL (Captivation)</label>
+                                    <input type="text" id="gm-cover" placeholder="Paste cover image link here" class="w-full p-3 border rounded-lg outline-none focus:border-gold text-sm">
+                                </div>
+
+                                <button type="submit" class="w-full bg-navy text-white py-3 rounded-lg font-bold cta-hover shadow-md">Add to Gallery</button>
+                            </form>
+                        </div>
+                        
+                        <!-- Current Media List -->
+                        <div>
+                            <h3 class="font-bold mb-3 text-navy">Current Gallery Items</h3>
+                            <div id="admin-media-list" class="space-y-3 max-h-[500px] overflow-y-auto pr-2"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab: Bids Folder -->
+                <div id="tab-bids" class="admin-content hidden">
+                    <h2 class="text-xl font-bold text-navy mb-4">Buyers & Bids Directory</h2>
+                    <div class="overflow-x-auto bg-gray-50 rounded-lg border">
+                        <table class="w-full text-left border-collapse min-w-[900px]">
+                            <thead>
+                                <tr class="bg-navy text-white">
+                                    <th class="p-3 whitespace-nowrap">Date</th>
+                                    <th class="p-3 whitespace-nowrap">Vehicle Requested</th>
+                                    <th class="p-3 whitespace-nowrap">Buyer Name</th>
+                                    <th class="p-3 whitespace-nowrap">Phone</th>
+                                    <th class="p-3 whitespace-nowrap">Bid Amount</th>
+                                    <th class="p-3 whitespace-nowrap">Delivery Address</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-bids-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Edit Car Modal (Inventory) -->
+    <div id="admin-car-modal" class="fixed inset-0 bg-black/70 z-[110] hidden flex justify-center items-center overflow-y-auto py-6 px-4 backdrop-blur-sm">
+        <div class="bg-white p-6 md:p-8 rounded-xl max-w-4xl w-full shadow-2xl my-auto">
+            <div class="flex justify-between items-center mb-4 border-b pb-4">
+                <h2 class="text-2xl font-bold text-navy" id="car-modal-title">Edit Vehicle</h2>
+                <button onclick="document.getElementById('admin-car-modal').classList.add('hidden')" class="text-gray-400 hover:text-red-500 text-2xl"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <form id="admin-car-form" class="space-y-4">
+                <input type="hidden" id="c-id">
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div><label class="text-xs font-bold text-gray-500 uppercase">Make & Model</label><input type="text" id="c-name" required class="w-full p-3 border rounded outline-none focus:border-gold text-sm"></div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div><label class="text-xs font-bold text-gray-500 uppercase">Year</label><input type="text" id="c-year" required class="w-full p-3 border rounded outline-none focus:border-gold text-sm"></div>
+                        <div><label class="text-xs font-bold text-gray-500 uppercase">Price (₦)</label><input type="number" id="c-price" required class="w-full p-3 border rounded outline-none focus:border-gold text-sm"></div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+                    <div><label class="text-xs font-bold text-gray-500 uppercase">Condition</label>
+                        <select id="c-condition" class="w-full p-3 border rounded outline-none focus:border-gold text-sm"><option>NEW</option><option>USED</option><option>FOREIGN USED</option></select>
+                    </div>
+                    <div><label class="text-xs font-bold text-gray-500 uppercase">Transmission</label><input type="text" id="c-trans" class="w-full p-3 border rounded outline-none focus:border-gold text-sm"></div>
+                    <div><label class="text-xs font-bold text-gray-500 uppercase">Fuel Type</label><input type="text" id="c-fuel" class="w-full p-3 border rounded outline-none focus:border-gold text-sm"></div>
+                    <div><label class="text-xs font-bold text-gray-500 uppercase">Body Type</label>
+                        <select id="c-body" class="w-full p-3 border rounded outline-none focus:border-gold text-sm"><option>SUV</option><option>Sedan</option><option>Pickup</option><option>Truck</option><option>Bus</option></select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div><label class="text-xs font-bold text-gray-500 uppercase">Mileage</label><input type="text" id="c-mileage" class="w-full p-3 border rounded outline-none focus:border-gold text-sm"></div>
+                    <div><label class="text-xs font-bold text-gray-500 uppercase">Location</label><input type="text" id="c-location" class="w-full p-3 border rounded outline-none focus:border-gold text-sm"></div>
+                </div>
+
+                <!-- DRAG & DROP FOR CAR IMAGE -->
+                <div class="bg-gray-50 p-4 border rounded-lg">
+                    <label class="text-xs font-bold text-gray-500 uppercase block mb-2">Vehicle Image (Drag/Drop or URL)</label>
+                    <div class="flex flex-col md:flex-row gap-4 items-center">
+                        <div class="drag-area p-4 text-center rounded bg-white border border-dashed border-gray-300 w-full md:w-1/2" id="veh-drop">
+                            <p class="text-xs font-bold">Drag Image Here</p>
+                            <input type="file" id="veh-file" class="hidden" accept="image/*">
+                            <button type="button" class="text-gold text-xs underline mt-1" onclick="document.getElementById('veh-file').click()">Browse</button>
+                        </div>
+                        <span class="text-xs font-bold text-gray-400">OR</span>
+                        <input type="text" id="c-image" required placeholder="Paste HTML Link (https://...)" class="w-full md:w-1/2 p-3 border rounded outline-none focus:border-gold text-sm">
+                    </div>
+                </div>
+
+                <!-- ADMIN CONTROLS (Price Visibility & Sold Button) -->
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 bg-gray-50 rounded-lg border">
+                    <label class="flex items-center gap-3 cursor-pointer font-bold text-navy">
+                        <input type="checkbox" id="c-showPrice" class="w-5 h-5 accent-gold"> Display Price on Website
+                    </label>
+                    <label class="flex items-center gap-3 font-bold text-navy w-full sm:w-auto">
+                        Availability Status: 
+                        <select id="c-status" class="p-2 border rounded bg-white outline-none font-bold w-full sm:w-auto">
+                            <option value="Available">Available</option>
+                            <option value="Sold">Sold (Disables Buy Button)</option>
+                        </select>
+                    </label>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                    <button type="button" onclick="document.getElementById('admin-car-modal').classList.add('hidden')" class="w-full sm:w-1/3 bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-3 rounded-lg transition-colors">Cancel</button>
+                    <button type="submit" class="w-full sm:w-2/3 bg-gold hover:bg-yellow-600 text-white font-bold py-3 rounded-lg cta-hover shadow-lg">Save Vehicle to Inventory</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/2349024910001" target="_blank" class="fixed bottom-6 right-6 z-[90] bg-green-500 text-white w-14 h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center text-3xl shadow-[0_0_20px_rgba(34,197,94,0.6)] hover:bg-green-600 transition-all duration-300 animate-bounce cursor-pointer">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer class="bg-navy pt-10 pb-6 border-t-[4px] border-gold text-gray-400 text-center text-sm">
+        <p>&copy; 2026 PACSLIFE AUTO LINKS. All rights reserved.</p>
+        <button onclick="promptAdminLogin()" class="mt-4 text-xs opacity-50 hover:opacity-100 hover:text-gold transition">Admin Login</button>
+    </footer>
+
+    <!-- MAIN JAVASCRIPT LOGIC -->
+    <script>
+        // --- INVENTORY DATA ---
+        const initialVehicles = [
+            { id: 1, name: 'Lexus RX 350', year: '2020', price: 28500000, trans: 'Automatic', fuel: 'Petrol', body: 'SUV', location: 'Lagos, Nigeria', image: 'https://images.unsplash.com/photo-1594502269225-b4618e7d7a8d?w=800', condition: 'USED', status: 'Available', showPrice: true, mileage: '45,000 km' },
+            { id: 2, name: 'Toyota Land Cruiser', year: '2021', price: 65000000, trans: 'Automatic', fuel: 'Petrol', body: 'SUV', location: 'Lagos, Nigeria', image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800', condition: 'NEW', status: 'Available', showPrice: true, mileage: '0 km' },
+            { id: 3, name: 'Mercedes-Benz C300', year: '2021', price: 27000000, trans: 'Automatic', fuel: 'Petrol', body: 'Sedan', location: 'Lagos, Nigeria', image: 'https://images.unsplash.com/photo-1617531653332-bd46c24f2068?w=800', condition: 'FOREIGN USED', status: 'Available', showPrice: false, mileage: '30,000 km' },
+            { id: 4, name: 'Ford F-150 XLT', year: '2020', price: 32000000, trans: 'Automatic', fuel: 'Petrol', body: 'Pickup', location: 'Lagos, Nigeria', image: 'https://images.unsplash.com/photo-1559416523-140ddc3d238c?w=800', condition: 'USED', status: 'Sold', showPrice: true, mileage: '55,000 km' }
+        ];
+
+        // --- GALLERY DATA (Includes categories) ---
+        const initialGallery = [
+            { id: 101, type: 'Image', cat: 'Motorbike', url: 'https://i.ibb.co/27vhZ4GQ/FB-IMG-1784955091762.jpg' },
+            { id: 102, type: 'Image', cat: 'Motorbike', url: 'https://i.ibb.co/rfd4pHS1/FB-IMG-1784955097681.jpg' },
+            { id: 103, type: 'Image', cat: 'Motorbike', url: 'https://i.ibb.co/rRdv3YWs/FB-IMG-1784955149042.jpg' },
+            { id: 104, type: 'Image', cat: 'Motorbike', url: 'https://i.ibb.co/8DkQMVgk/FB-IMG-1784955145175.jpg' },
+            { id: 105, type: 'Image', cat: 'Luxury', url: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800' },
+            { id: 106, type: 'Image', cat: 'SUV', url: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800' },
+            { id: 107, type: 'Image', cat: 'Commercial', url: 'https://images.unsplash.com/photo-1601584852959-1991d9b328a9?w=800' },
+            { id: 108, type: 'Image', cat: 'Parts', url: 'https://images.unsplash.com/photo-1486006920555-c77dcf18193c?w=800' },
+            { id: 109, type: 'Video', cat: 'Video', url: '#', cover: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800' }
+        ];
+
+        let inventory = JSON.parse(localStorage.getItem('pacslife_inventory')) || initialVehicles;
+        let bids = JSON.parse(localStorage.getItem('pacslife_bids')) || [];
+        let galleryMedia = JSON.parse(localStorage.getItem('pacslife_gallery')) || initialGallery;
+
+        function saveState() {
+            localStorage.setItem('pacslife_inventory', JSON.stringify(inventory));
+            localStorage.setItem('pacslife_bids', JSON.stringify(bids));
+            localStorage.setItem('pacslife_gallery', JSON.stringify(galleryMedia));
+            renderInventory();
+            renderAdminTables();
+            filterGallery(document.querySelector('.gallery-tab-active').innerText.includes('All') ? 'all' : currentGalleryFilter);
+        }
+
+        // --- NAVIGATION ---
+        function navigate(view, carId = null) {
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+            document.getElementById(`view-${view}`).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if(view === 'details' && carId) renderDetails(carId);
+        }
+
+        // --- RENDER INVENTORY ---
+        function formatPrice(price, showPrice) {
+            if(!showPrice) return 'Contact for Price';
+            return '₦' + Number(price).toLocaleString();
+        }
+
+        function renderInventory(vehiclesToRender = inventory) {
+            const grid = document.getElementById('dynamic-inventory');
+            grid.innerHTML = '';
+            
+            if(vehiclesToRender.length === 0) {
+                grid.innerHTML = '<p class="col-span-full text-center text-gray-500 font-bold py-10">No vehicles match your search.</p>';
+                return;
+            }
+
+            vehiclesToRender.forEach(car => {
+                const soldBadge = car.status === 'Sold' ? `<div class="absolute top-4 right-4 bg-red-600 text-white text-xs font-bold px-4 py-1.5 rounded shadow-lg uppercase tracking-wider">SOLD</div>` : '';
+                const condBadgeClass = car.condition === 'NEW' ? 'bg-green-500' : 'bg-navy';
+                
+                grid.innerHTML += `
+                    <div class="bg-white rounded-xl overflow-hidden shadow-lg border border-gray-100 group flex flex-col h-full relative">
+                        <div class="relative h-52 sm:h-56 overflow-hidden shrink-0">
+                            <img src="${car.image}" alt="${car.name}" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                            <div class="absolute top-4 left-4 ${condBadgeClass} text-white text-xs font-bold px-3 py-1 rounded shadow uppercase">${car.condition}</div>
+                            ${soldBadge}
+                        </div>
+                        <div class="p-4 sm:p-5 flex flex-col flex-grow">
+                            <div class="flex justify-between items-start mb-2">
+                                <div><h3 class="font-poppins font-bold text-lg text-navy line-clamp-1">${car.year} ${car.name}</h3></div>
+                            </div>
+                            <p class="font-poppins font-bold text-xl text-gold mb-4">${formatPrice(car.price, car.showPrice)}</p>
+                            
+                            <div class="grid grid-cols-2 gap-2 text-xs text-gray-600 mb-4 border-t pt-4 mt-auto">
+                                <div class="flex items-center"><i class="fa-solid fa-gears text-navy w-4"></i> ${car.trans}</div>
+                                <div class="flex items-center"><i class="fa-solid fa-gas-pump text-navy w-4"></i> ${car.fuel}</div>
+                                <div class="flex items-center"><i class="fa-solid fa-car text-navy w-4"></i> ${car.body}</div>
+                                <div class="flex items-center truncate"><i class="fa-solid fa-location-dot text-navy w-4"></i> ${car.location.split(',')[0]}</div>
+                            </div>
+                            
+                            <button onclick="navigate('details', ${car.id})" class="w-full bg-gray-100 hover:bg-navy hover:text-white text-navy font-bold py-3 rounded-lg transition cta-hover text-sm border border-gray-200 mt-2">
+                                VIEW DETAILS
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // --- RENDER DETAILS PAGE ---
+        function renderDetails(id) {
+            const car = inventory.find(c => c.id === id);
+            if(!car) return;
+            
+            const container = document.getElementById('details-container');
+            const condBadgeClass = car.condition === 'NEW' ? 'bg-green-500 text-white' : 'bg-gray-200 text-navy';
+
+            container.innerHTML = `
+                <div class="lg:w-3/5 p-4 md:p-6 relative">
+                    <div class="relative rounded-xl overflow-hidden h-[300px] md:h-[450px] shadow-lg bg-black">
+                        <img src="${car.image}" class="w-full h-full object-contain">
+                        ${car.status === 'Sold' ? `<div class="absolute inset-0 flex items-center justify-center bg-black/40 backdrop-blur-sm"><div class="bg-red-600 text-white text-3xl md:text-5xl font-bold px-10 py-4 rounded-xl shadow-2xl rotate-[-15deg] border-4 border-white">SOLD</div></div>` : ''}
+                    </div>
+                </div>
+                <div class="lg:w-2/5 p-6 md:p-8 bg-white lg:border-l">
+                    <div class="mb-2"><span class="px-3 py-1 rounded text-xs font-bold ${condBadgeClass}">${car.condition}</span></div>
+                    <h2 class="text-2xl md:text-3xl font-poppins font-bold text-navy mb-2">${car.year} ${car.name}</h2>
+                    <h3 class="text-xl md:text-2xl font-poppins font-bold text-gold mb-6">${formatPrice(car.price, car.showPrice)}</h3>
+                    
+                    <div class="space-y-3 mb-8 bg-gray-50 p-4 rounded-lg border">
+                        <div class="flex justify-between border-b border-gray-200 pb-2 text-sm"><span class="font-bold text-gray-500">Condition</span><span class="text-navy font-semibold">${car.condition}</span></div>
+                        <div class="flex justify-between border-b border-gray-200 pb-2 text-sm"><span class="font-bold text-gray-500">Year</span><span class="text-navy font-semibold">${car.year}</span></div>
+                        <div class="flex justify-between border-b border-gray-200 pb-2 text-sm"><span class="font-bold text-gray-500">Mileage</span><span class="text-navy font-semibold">${car.mileage}</span></div>
+                        <div class="flex justify-between border-b border-gray-200 pb-2 text-sm"><span class="font-bold text-gray-500">Transmission</span><span class="text-navy font-semibold">${car.trans}</span></div>
+                        <div class="flex justify-between border-b border-gray-200 pb-2 text-sm"><span class="font-bold text-gray-500">Fuel</span><span class="text-navy font-semibold">${car.fuel}</span></div>
+                        <div class="flex justify-between border-b border-gray-200 pb-2 text-sm"><span class="font-bold text-gray-500">Body Type</span><span class="text-navy font-semibold">${car.body}</span></div>
+                        <div class="flex justify-between pt-1 text-sm"><span class="font-bold text-gray-500">Location</span><span class="text-navy font-semibold">${car.location}</span></div>
+                    </div>
+                    
+                    <div class="flex flex-col gap-3">
+                        <button onclick="openBidModal(${car.id}, '${car.year} ${car.name}')" ${car.status==='Sold'?'disabled class="w-full bg-gray-400 text-white font-bold py-4 rounded-lg cursor-not-allowed opacity-70"':'class="w-full bg-navy hover:bg-gold text-white font-bold py-4 rounded-lg shadow-lg cta-hover"'} >
+                            ${car.status === 'Sold' ? '<i class="fa-solid fa-lock mr-2"></i> VEHICLE SOLD' : 'BID NOW / REQUEST'}
+                        </button>
+                        <a href="https://wa.me/2349024910001?text=Hi, I am interested in the ${car.year} ${car.name}" target="_blank" class="w-full flex justify-center items-center bg-green-500 hover:bg-green-600 text-white font-bold py-4 rounded-lg shadow-lg cta-hover">
+                            <i class="fa-brands fa-whatsapp text-xl mr-2"></i> WhatsApp Dealer
+                        </a>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- SEARCH SYSTEM ---
+        document.getElementById('search-toggle').addEventListener('click', function() {
+            document.getElementById('search-content').classList.toggle('hidden');
+            document.getElementById('search-icon').classList.toggle('rotate-180');
+        });
+
+        function performSearch() {
+            const make = document.getElementById('s-make').value.toLowerCase();
+            const type = document.getElementById('s-type').value.toLowerCase();
+            const trans = document.getElementById('s-trans').value.toLowerCase();
+            const cond = document.getElementById('s-condition').value.toLowerCase();
+
+            const results = inventory.filter(car => {
+                let m = true;
+                if(make && !car.name.toLowerCase().includes(make)) m = false;
+                if(type && car.body.toLowerCase() !== type) m = false;
+                if(trans && car.trans.toLowerCase() !== trans) m = false;
+                if(cond && car.condition.toLowerCase() !== cond) m = false;
+                return m;
+            });
+            document.getElementById('search-toggle').click(); 
+            if(results.length === 1) navigate('details', results[0].id);
+            else { renderInventory(results); document.getElementById('featured').scrollIntoView({behavior: 'smooth', block: 'start'}); }
+        }
+
+        // --- GALLERY SYSTEM ---
+        let currentGalleryFilter = 'all';
+        function filterGallery(category) {
+            currentGalleryFilter = category;
+            
+            // Update tabs UI
+            document.querySelectorAll('.gallery-tab').forEach(tab => {
+                tab.classList.remove('gallery-tab-active');
+                tab.classList.add('gallery-tab-inactive');
+                if(tab.innerText.includes(category) || (category === 'all' && tab.innerText === 'All Media')) {
+                    tab.classList.add('gallery-tab-active');
+                    tab.classList.remove('gallery-tab-inactive');
+                }
+            });
+
+            const grid = document.getElementById('dynamic-gallery');
+            let filtered = category === 'all' ? galleryMedia : galleryMedia.filter(m => m.cat === category || (category === 'Video' && m.type === 'Video'));
+            
+            grid.innerHTML = filtered.map(m => {
+                if(m.type === 'Video') {
+                    return `
+                    <div class="relative rounded-2xl overflow-hidden shadow-xl group bg-navy h-[250px]">
+                        <img src="${m.cover}" class="w-full h-full object-cover opacity-70 group-hover:opacity-50 transition">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <button onclick="window.open('${m.url}', '_blank')" class="w-16 h-16 bg-gold text-white rounded-full flex items-center justify-center text-2xl shadow-lg cta-hover pl-1"><i class="fa-solid fa-play"></i></button>
+                        </div>
+                        <div class="absolute top-3 right-3 bg-navy text-white text-xs px-2 py-1 rounded">VIDEO</div>
+                    </div>`;
+                } else {
+                    return `
+                    <div class="relative rounded-2xl overflow-hidden shadow-lg group h-[250px]">
+                        <img src="${m.url}" class="w-full h-full object-cover transition duration-500 group-hover:scale-110 cursor-pointer" onclick="window.open('${m.url}', '_blank')">
+                        <div class="absolute bottom-3 left-3 bg-navy text-white text-xs px-2 py-1 rounded font-bold">${m.cat.toUpperCase()}</div>
+                    </div>`;
+                }
+            }).join('');
+            
+            if(filtered.length === 0) grid.innerHTML = `<p class="col-span-full text-center text-gray-500 py-10 font-bold">No media available in this category.</p>`;
+        }
+
+        // --- BIDDING ---
+        function openBidModal(id, name) {
+            document.getElementById('bid-car-id').value = id;
+            document.getElementById('bid-car-name').innerText = name;
+            document.getElementById('bid-modal').classList.remove('hidden');
+        }
+
+        document.getElementById('bid-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            bids.unshift({ 
+                date: new Date().toLocaleDateString(), 
+                car: document.getElementById('bid-car-name').innerText, 
+                name: document.getElementById('bid-name').value, 
+                phone: document.getElementById('bid-phone').value, 
+                amount: document.getElementById('bid-amount').value,
+                address: document.getElementById('bid-address').value 
+            });
+            saveState();
+            alert('Your bid/request has been securely sent to our Admin Dashboard!');
+            this.reset();
+            document.getElementById('bid-modal').classList.add('hidden');
+        });
+
+        // --- ADMIN LOGIN & TABS ---
+        function promptAdminLogin() { document.getElementById('admin-login-modal').classList.remove('hidden'); document.getElementById('admin-password-input').value = ''; document.getElementById('admin-login-error').classList.add('hidden'); }
+        function closeAdminLogin() { document.getElementById('admin-login-modal').classList.add('hidden'); }
+        function verifyAdminLogin() {
+            if(document.getElementById('admin-password-input').value === 'Jpac123') { closeAdminLogin(); navigate('admin'); }
+            else document.getElementById('admin-login-error').classList.remove('hidden');
+        }
+
+        function switchAdminTab(tabId) {
+            document.querySelectorAll('.admin-tab').forEach(el => { el.classList.remove('bg-navy', 'text-white'); el.classList.add('bg-white', 'text-gray-700'); });
+            event.target.classList.remove('bg-white', 'text-gray-700'); event.target.classList.add('bg-navy', 'text-white');
+            document.querySelectorAll('.admin-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+        }
+
+        // --- ADMIN TABLES RENDER ---
+        function renderAdminTables() {
+            const invTable = document.getElementById('admin-inv-table');
+            invTable.innerHTML = inventory.map(car => `
+                <tr class="border-b border-gray-200 hover:bg-gray-100 transition">
+                    <td class="p-3 font-semibold text-navy whitespace-nowrap">${car.year} ${car.name}</td>
+                    <td class="p-3 text-gold font-bold whitespace-nowrap">₦${car.price.toLocaleString()}</td>
+                    <td class="p-3 whitespace-nowrap"><span class="px-2 py-1 rounded bg-gray-200 text-xs font-bold">${car.condition}</span></td>
+                    <td class="p-3 whitespace-nowrap"><span class="${car.status==='Sold'?'bg-red-100 text-red-700':'bg-green-100 text-green-700'} px-2 py-1 rounded text-xs font-bold uppercase tracking-wider">${car.status}</span></td>
+                    <td class="p-3 whitespace-nowrap text-right">
+                        <button onclick="editCar(${car.id})" class="bg-blue-500 text-white px-3 py-1.5 rounded-md text-xs font-bold hover:bg-blue-600 mr-2">Edit</button>
+                        <button onclick="deleteCar(${car.id})" class="bg-red-500 text-white px-3 py-1.5 rounded-md text-xs font-bold hover:bg-red-600">Del</button>
+                    </td>
+                </tr>
+            `).join('');
+
+            const bidsTable = document.getElementById('admin-bids-table');
+            bidsTable.innerHTML = bids.map(bid => `
+                <tr class="border-b border-gray-200 bg-white hover:bg-gray-100 text-sm">
+                    <td class="p-3 whitespace-nowrap text-gray-500">${bid.date}</td>
+                    <td class="p-3 whitespace-nowrap font-bold text-navy">${bid.car}</td>
+                    <td class="p-3 whitespace-nowrap">${bid.name}</td>
+                    <td class="p-3 whitespace-nowrap">${bid.phone}</td>
+                    <td class="p-3 whitespace-nowrap text-gold font-bold">₦${Number(bid.amount || 0).toLocaleString()}</td>
+                    <td class="p-3 min-w-[200px]">${bid.address}</td>
+                </tr>
+            `).join('');
+            if(bids.length === 0) bidsTable.innerHTML = '<tr><td colspan="6" class="p-6 text-center text-gray-500 font-medium">No bids received yet.</td></tr>';
+
+            const mediaList = document.getElementById('admin-media-list');
+            mediaList.innerHTML = galleryMedia.map(m => `
+                <div class="flex justify-between items-center bg-white p-3 rounded-lg shadow border border-gray-200">
+                    <div class="overflow-hidden">
+                        <span class="text-xs font-bold bg-gray-200 px-2 py-1 rounded mr-2">${m.cat}</span>
+                        <span class="text-xs truncate max-w-[150px] font-medium text-gray-700">${m.url}</span>
+                    </div>
+                    <button onclick="deleteGalleryMedia(${m.id})" class="bg-red-100 text-red-600 px-3 py-1 rounded text-xs font-bold ml-2 shrink-0">Del</button>
+                </div>
+            `).join('');
+        }
+
+        // --- ADMIN VEHICLE LOGIC ---
+        function openCarForm(car = null) {
+            document.getElementById('admin-car-modal').classList.remove('hidden');
+            document.getElementById('car-modal-title').innerText = car ? 'Edit Vehicle' : 'Add New Vehicle';
+            
+            document.getElementById('c-id').value = car ? car.id : '';
+            document.getElementById('c-name').value = car ? car.name : '';
+            document.getElementById('c-year').value = car ? car.year : '';
+            document.getElementById('c-price').value = car ? car.price : '';
+            document.getElementById('c-condition').value = car ? car.condition : 'NEW';
+            document.getElementById('c-trans').value = car ? car.trans : '';
+            document.getElementById('c-fuel').value = car ? car.fuel : '';
+            document.getElementById('c-body').value = car ? car.body : 'SUV';
+            document.getElementById('c-mileage').value = car ? car.mileage : '';
+            document.getElementById('c-location').value = car ? car.location : 'Lagos, Nigeria';
+            document.getElementById('c-image').value = car ? car.image : '';
+            document.getElementById('c-showPrice').checked = car ? car.showPrice : true;
+            document.getElementById('c-status').value = car ? car.status : 'Available';
+            
+            document.getElementById('c-image').removeAttribute('data-temp');
+            document.getElementById('veh-drop').innerHTML = `<p class="text-xs font-bold">Drag Image Here</p><input type="file" id="veh-file" class="hidden" accept="image/*"><button type="button" class="text-gold text-xs underline mt-1" onclick="document.getElementById('veh-file').click()">Browse</button>`;
+        }
+
+        function editCar(id) { const car = inventory.find(c => c.id === id); if(car) openCarForm(car); }
+        function deleteCar(id) { if(confirm('Delete this vehicle?')) { inventory = inventory.filter(c => c.id !== id); saveState(); } }
+
+        document.getElementById('admin-car-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const idVal = document.getElementById('c-id').value;
+            const imgInput = document.getElementById('c-image');
+            const finalImg = imgInput.getAttribute('data-temp') || imgInput.value;
+
+            const carData = {
+                id: idVal ? parseInt(idVal) : Date.now(),
+                name: document.getElementById('c-name').value, year: document.getElementById('c-year').value,
+                price: parseFloat(document.getElementById('c-price').value), condition: document.getElementById('c-condition').value,
+                trans: document.getElementById('c-trans').value, fuel: document.getElementById('c-fuel').value,
+                body: document.getElementById('c-body').value, mileage: document.getElementById('c-mileage').value,
+                location: document.getElementById('c-location').value, image: finalImg,
+                showPrice: document.getElementById('c-showPrice').checked, status: document.getElementById('c-status').value
+            };
+
+            if(idVal) { const idx = inventory.findIndex(c => c.id == idVal); inventory[idx] = carData; } 
+            else inventory.unshift(carData);
+            
+            saveState(); document.getElementById('admin-car-modal').classList.add('hidden');
+        });
+
+        // --- DRAG & DROP UTILS (Shared) ---
+        function setupDragDrop(dropId, fileId, inputId) {
+            const dropArea = document.getElementById(dropId);
+            const fileInput = document.getElementById(fileId);
+            const textInput = document.getElementById(inputId);
+
+            dropArea.addEventListener('dragover', (e) => { e.preventDefault(); dropArea.classList.add('active'); });
+            dropArea.addEventListener('dragleave', () => dropArea.classList.remove('active'));
+            dropArea.addEventListener('drop', (e) => {
+                e.preventDefault(); dropArea.classList.remove('active');
+                processDropFile(e.dataTransfer.files[0], dropArea, textInput);
+            });
+            fileInput.addEventListener('change', function() { processDropFile(this.files[0], dropArea, textInput); });
+        }
+
+        function processDropFile(file, dropArea, textInput) {
+            if(file) {
+                const url = URL.createObjectURL(file);
+                textInput.value = `[Uploaded File]: ${file.name}`;
+                dropArea.innerHTML = `<i class="fa-solid fa-check text-green-500 mb-1"></i><p class="text-xs font-bold text-navy">${file.name} ready.</p>`;
+                textInput.setAttribute('data-temp', url);
+            }
+        }
+
+        setupDragDrop('veh-drop', 'veh-file', 'c-image');
+        setupDragDrop('gm-drop', 'gm-file', 'gm-url');
+
+        // --- ADMIN GALLERY MEDIA LOGIC ---
+        function toggleMediaCoverInput() {
+            const type = document.getElementById('gm-type').value;
+            const container = document.getElementById('gm-cover-container');
+            if(type === 'Video') container.classList.remove('hidden');
+            else container.classList.add('hidden');
+        }
+
+        function addGalleryMedia() {
+            const type = document.getElementById('gm-type').value;
+            const cat = document.getElementById('gm-cat').value;
+            const urlInput = document.getElementById('gm-url');
+            const coverInput = document.getElementById('gm-cover').value;
+            let finalUrl = urlInput.getAttribute('data-temp') || urlInput.value;
+            
+            if(!finalUrl) return alert('Provide a media file or URL');
+            
+            galleryMedia.unshift({ id: Date.now(), type, cat, url: finalUrl, cover: type==='Video' ? (coverInput||'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800') : null });
+            saveState();
+            
+            urlInput.value = ''; document.getElementById('gm-cover').value = '';
+            urlInput.removeAttribute('data-temp');
+            document.getElementById('gm-drop').innerHTML = `<i class="fa-solid fa-cloud-arrow-up text-3xl text-gray-400 mb-2"></i><p class="text-sm font-medium text-navy">Drag & Drop file here</p><input type="file" id="gm-file" class="hidden"><button type="button" class="mt-1 text-gold font-bold text-sm underline" onclick="document.getElementById('gm-file').click()">Browse Files</button>`;
+        }
+        function deleteGalleryMedia(id) { galleryMedia = galleryMedia.filter(m => m.id !== id); saveState(); }
+
+        // Mobile Menu
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => document.getElementById('mobile-menu').classList.toggle('hidden'));
+        function toggleMobileMenu() { document.getElementById('mobile-menu').classList.add('hidden'); }
+
+        // Init
+        renderInventory();
+        renderAdminTables();
+        filterGallery('all');
+
+    </script>
+</body>
+</html>
